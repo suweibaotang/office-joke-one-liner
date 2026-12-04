@@ -1,13 +1,12 @@
-"""Entry point: echo the single sentence kept in entry.txt."""
+"""Print the one-liner stored in entry.txt."""
 
-import os
+from pathlib import Path
 
 
-def load_sentence():
-    here = os.path.dirname(os.path.abspath(__file__))
-    with open(os.path.join(here, "entry.txt"), encoding="utf-8") as handle:
-        return handle.read().strip()
+def main():
+    line = Path(__file__).with_name("entry.txt").read_text(encoding="utf-8").strip()
+    print(line)
 
 
 if __name__ == "__main__":
-    print(load_sentence())
+    main()
