@@ -1,13 +1,16 @@
-# office joke: read the one-liner sitting next to this file and say it out loud.
-import sys
+# Entry point for the office-joke one-liner.
+# The checker may start this script from any working directory, so the
+# joke file is found through this script's own location, never via the cwd.
+
+import os
+
 
 def fetch_joke():
-    handle = open("entry.txt", encoding="utf-8")
-    try:
-        line = handle.readline()
-    finally:
-        handle.close()
-    return line.rstrip("\n")
+    home = os.path.dirname(__file__)
+    note = os.path.join(home, "entry.txt")
+    with open(note, encoding="utf-8") as handle:
+        return handle.read().strip()
+
 
 if __name__ == "__main__":
-    sys.stdout.write(fetch_joke() + "\n")
+    print(fetch_joke())
